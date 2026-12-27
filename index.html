@@ -35,14 +35,19 @@
   /* ---------- Background doodles ---------- */
   .doodles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .doodle { position: absolute; opacity: .55; animation: bob 6s ease-in-out infinite; }
+  /* Promote floating layers to their own GPU layer so they animate smoothly on mobile Safari/Chrome */
+  .doodle, .dot, .badge .pulse {
+    will-change: transform;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  }
   .doodle svg { display: block; width: 100%; height: 100%; }
   @keyframes bob {
-    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-    50% { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 6deg)); }
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+    50% { transform: translate3d(0, -14px, 0) rotate(calc(var(--r, 0deg) + 6deg)); }
   }
   @keyframes drift {
-    0%, 100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
-    50% { transform: translate(18px, -10px) rotate(calc(var(--r, 0deg) - 4deg)); }
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+    50% { transform: translate3d(18px, -10px, 0) rotate(calc(var(--r, 0deg) - 4deg)); }
   }
   .d-plane  { top: 12%; left: 4%;  width: 74px; --r: -12deg; animation-name: drift; animation-duration: 8s; }
   .d-cloud1 { top: 5%;  right: 18%; width: 110px; animation-name: drift; animation-duration: 11s; opacity: .7; }
@@ -101,7 +106,7 @@
     width: 9px; height: 9px; border-radius: 50%; background: var(--berry);
     animation: pulse 1.6s ease-in-out infinite;
   }
-  @keyframes pulse { 50% { transform: scale(1.5); opacity: .6; } }
+  @keyframes pulse { 0%, 100% { transform: scale3d(1, 1, 1); opacity: 1; } 50% { transform: scale3d(1.5, 1.5, 1); opacity: .6; } }
   h1 {
     font-family: "Fredoka", sans-serif; font-weight: 700;
     font-size: clamp(40px, 6.4vw, 72px);
@@ -151,7 +156,9 @@
     .hero { order: -1; }
     .hero svg { max-width: 290px; }
     .sub { margin-left: auto; margin-right: auto; }
-    .d-crayon, .d-blockB, .d-cloud1, .d-star2 { display: none; }
+    /* keep every doodle animating on mobile; just nudge the two that would sit on the logo */
+    .d-cloud1 { top: 13%; right: 3%; width: 80px; }
+    .d-star2  { top: 46%; left: 5%; }
   }
   @media (max-width: 480px) {
     .logo-owl { width: 44px; height: 44px; }
@@ -159,9 +166,10 @@
     .doodle { opacity: .35; }
     .d-plane { width: 54px; }
   }
+  /* Reduce Motion (iOS) / Remove animations (Android): keep the gentle floating and blinking,
+     only stop the fast crayon wiggle and badge pulse */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .squig, h1 .hl path { stroke-dashoffset: 0 !important; }
+    .crayon-arm, .badge .pulse { animation: none; }
   }
 </style>
 </head>
