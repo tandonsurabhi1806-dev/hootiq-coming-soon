@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coming Soon</title>
+<meta name="description" content="HootIQ is getting a fresh coat of digital paint. Coming soon for schools and little learners." />
+<link rel="icon" type="image/png" href="hootiq-icon-rounded-192px.png" />
+<link rel="apple-touch-icon" href="hootiq-icon-rounded-192px.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #FFF8EC;
+    --navy: #1F3A5F;
+    --marigold: #F2A93B;
+    --sky: #4FA3D9;
+    --leaf: #4CAF7A;
+    --berry: #E8708A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ---------- Background doodles ---------- */
+  .doodles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .doodle { position: absolute; opacity: .55; animation: bob 6s ease-in-out infinite; }
+  .doodle svg { display: block; width: 100%; height: 100%; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 6deg)); }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+    50% { transform: translate(18px, -10px) rotate(calc(var(--r, 0deg) - 4deg)); }
+  }
+  .d-plane  { top: 12%; left: 4%;  width: 74px; --r: -12deg; animation-name: drift; animation-duration: 8s; }
+  .d-cloud1 { top: 5%;  right: 18%; width: 110px; animation-name: drift; animation-duration: 11s; opacity: .7; }
+  .d-cloud2 { bottom: 22%; left: 2%; width: 90px; animation-name: drift; animation-duration: 13s; animation-delay: -4s; opacity: .7; }
+  .d-crayon { top: 38%; right: 3%; width: 30px; height: 110px; --r: 28deg; animation-duration: 7s; }
+  .d-crayon2{ bottom: 8%; right: 22%; width: 24px; height: 90px; --r: -60deg; animation-duration: 9s; animation-delay: -2s; }
+  .d-blockA { bottom: 10%; left: 9%; width: 58px; --r: -8deg; animation-duration: 7.5s; }
+  .d-blockB { top: 20%; right: 6%; width: 50px; --r: 10deg; animation-duration: 6.5s; animation-delay: -3s; }
+  .d-star1  { top: 30%; left: 12%; width: 30px; animation-duration: 5s; }
+  .d-star2  { top: 8%;  left: 40%; width: 22px; animation-duration: 6s; animation-delay: -1s; }
+  .d-star3  { bottom: 30%; right: 10%; width: 28px; animation-duration: 5.5s; animation-delay: -2s; }
+  .d-star4  { bottom: 6%; left: 42%; width: 20px; animation-duration: 6.5s; animation-delay: -3s; }
+  .dot { position: absolute; border-radius: 50%; opacity: .5; animation: bob 5s ease-in-out infinite; }
+  .dot.a { width: 12px; height: 12px; background: var(--berry); top: 22%; left: 26%; }
+  .dot.b { width: 9px;  height: 9px;  background: var(--sky);   top: 60%; left: 5%;  animation-delay: -1s; }
+  .dot.c { width: 14px; height: 14px; background: var(--leaf);  top: 14%; right: 32%; animation-delay: -2s; }
+  .dot.d { width: 10px; height: 10px; background: var(--marigold); bottom: 18%; right: 4%; animation-delay: -3s; }
+  .dot.e { width: 8px;  height: 8px;  background: var(--berry); bottom: 40%; left: 20%; animation-delay: -1.5s; }
+  .dot.f { width: 11px; height: 11px; background: var(--sky);   top: 50%; right: 16%; animation-delay: -2.5s; }
+  .dot.g { width: 9px;  height: 9px;  background: var(--leaf);  bottom: 4%; left: 28%; animation-delay: -.5s; }
+
+  /* ---------- Header / logo ---------- */
+  header {
+    position: relative; z-index: 1;
+    padding: 28px 24px 0;
+    display: flex; justify-content: center;
+  }
+  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
+  .logo-owl { width: 52px; height: 52px; flex-shrink: 0; display: block; }
+  /* PNG has ~9% transparent padding; negative margin keeps the visible mark the same size as before */
+  .logo-wordmark { height: 68px; width: auto; margin: -6px -6px; display: block; }
+
+  /* ---------- Main ---------- */
+  main {
+    position: relative; z-index: 1;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    align-content: center;
+    gap: 40px;
+    max-width: 1080px; width: 100%;
+    margin: 0 auto;
+    padding: 40px 28px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--marigold); color: var(--navy);
+    font-family: "Fredoka", sans-serif; font-weight: 600;
+    font-size: 15px; letter-spacing: .04em; text-transform: uppercase;
+    padding: 8px 18px; border-radius: 999px;
+    box-shadow: 0 4px 0 #d38d22;
+    transform: rotate(-2deg);
+  }
+  .badge .pulse {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--berry);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { transform: scale(1.5); opacity: .6; } }
+  h1 {
+    font-family: "Fredoka", sans-serif; font-weight: 700;
+    font-size: clamp(40px, 6.4vw, 72px);
+    line-height: 1.02; letter-spacing: -1px;
+    margin: 22px 0 18px;
+  }
+  h1 .hl { position: relative; white-space: nowrap; }
+  h1 .hl svg {
+    position: absolute; left: -2%; bottom: -.12em; width: 104%; height: .32em;
+    overflow: visible; z-index: -1;
+  }
+  h1 .hl path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.4s .4s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .sub { font-size: clamp(17px, 2vw, 20px); line-height: 1.55; max-width: 32em; opacity: .9; text-wrap: pretty; }
+
+
+  /* ---------- Hero owl ---------- */
+  .hero { position: relative; display: flex; justify-content: center; }
+  .hero svg { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+  .owl-body { animation: sway 4s ease-in-out infinite; transform-origin: 200px 380px; transform-box: view-box; }
+  @keyframes sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  .owl-lid { transform-box: fill-box; transform-origin: 50% 0; animation: owlblink 4.5s infinite; }
+  @keyframes owlblink { 0%, 90%, 100% { transform: scaleY(0); } 94% { transform: scaleY(1); } }
+  .crayon-arm { transform-box: view-box; transform-origin: 268px 250px; animation: scribble 1.2s ease-in-out infinite; }
+  @keyframes scribble { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-6deg) translate(-3px,2px); } 75% { transform: rotate(5deg) translate(2px,-2px); } }
+  .squig { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: squig 6s ease-in-out infinite; }
+  .squig.s2 { animation-delay: 1s; }
+  .squig.s3 { animation-delay: 2s; }
+  @keyframes squig { 0% { stroke-dashoffset: 600; } 40%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -600; } }
+  .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
+  .twinkle.t2 { animation-delay: .8s; }
+  .twinkle.t3 { animation-delay: 1.6s; }
+  @keyframes twinkle { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(.7) rotate(20deg); } }
+
+  /* ---------- Footer ---------- */
+  footer {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 22px 24px 28px; font-size: 14px; font-weight: 600;
+  }
+  footer img { width: 30px; height: 30px; display: block; }
+  footer span { opacity: .75; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; text-align: center; gap: 12px; padding-top: 24px; }
+    .hero { order: -1; }
+    .hero svg { max-width: 290px; }
+    .sub { margin-left: auto; margin-right: auto; }
+    .d-crayon, .d-blockB, .d-cloud1, .d-star2 { display: none; }
+  }
+  @media (max-width: 480px) {
+    .logo-owl { width: 44px; height: 44px; }
+    .logo-wordmark { height: 58px; margin: -5px -5px; }
+    .doodle { opacity: .35; }
+    .d-plane { width: 54px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .squig, h1 .hl path { stroke-dashoffset: 0 !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Floating background doodles -->
+  <div class="doodles" aria-hidden="true">
+    <div class="doodle d-plane">
+      <svg viewBox="0 0 80 60"><path d="M4 30 L76 6 L52 54 L40 36 Z" fill="#4FA3D9"/><path d="M40 36 L76 6 L30 32 Z" fill="#3b86b8"/><path d="M40 36 L44 50 L52 54" fill="none" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round" opacity=".3"/></svg>
+    </div>
+    <div class="doodle d-cloud1">
+      <svg viewBox="0 0 120 60"><path d="M22 52 a18 18 0 0 1 4-35 a24 24 0 0 1 44-6 a18 18 0 0 1 30 12 a15 15 0 0 1-2 29 Z" fill="#fff" stroke="#4FA3D9" stroke-width="3"/></svg>
+    </div>
+    <div class="doodle d-cloud2">
+      <svg viewBox="0 0 120 60"><path d="M22 52 a18 18 0 0 1 4-35 a24 24 0 0 1 44-6 a18 18 0 0 1 30 12 a15 15 0 0 1-2 29 Z" fill="#fff" stroke="#E8708A" stroke-width="3"/></svg>
+    </div>
+    <div class="doodle d-crayon">
+      <svg viewBox="0 0 30 110"><path d="M6 24 L15 2 L24 24 Z" fill="#3e9466"/><rect x="6" y="24" width="18" height="80" rx="3" fill="#4CAF7A"/><rect x="6" y="38" width="18" height="6" fill="#fff" opacity=".6"/><rect x="6" y="86" width="18" height="6" fill="#fff" opacity=".6"/></svg>
+    </div>
+    <div class="doodle d-crayon2">
+      <svg viewBox="0 0 30 110"><path d="M6 24 L15 2 L24 24 Z" fill="#cf5571"/><rect x="6" y="24" width="18" height="80" rx="3" fill="#E8708A"/><rect x="6" y="38" width="18" height="6" fill="#fff" opacity=".6"/><rect x="6" y="86" width="18" height="6" fill="#fff" opacity=".6"/></svg>
+    </div>
+    <div class="doodle d-blockA">
+      <svg viewBox="0 0 60 60"><rect x="4" y="4" width="52" height="52" rx="10" fill="#F2A93B"/><rect x="10" y="10" width="40" height="40" rx="6" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/><text x="30" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#1F3A5F">A</text></svg>
+    </div>
+    <div class="doodle d-blockB">
+      <svg viewBox="0 0 60 60"><rect x="4" y="4" width="52" height="52" rx="10" fill="#4FA3D9"/><rect x="10" y="10" width="40" height="40" rx="6" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/><text x="30" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#fff">B</text></svg>
+    </div>
+    <div class="doodle d-star1"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z" fill="#F2A93B"/></svg></div>
+    <div class="doodle d-star2"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z" fill="#E8708A"/></svg></div>
+    <div class="doodle d-star3"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z" fill="#4CAF7A"/></svg></div>
+    <div class="doodle d-star4"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z" fill="#4FA3D9"/></svg></div>
+    <span class="dot a"></span><span class="dot b"></span><span class="dot c"></span><span class="dot d"></span>
+    <span class="dot e"></span><span class="dot f"></span><span class="dot g"></span>
+  </div>
+
+  <!-- Header logo -->
+  <header>
+    <a class="logo" href="#" aria-label="HootIQ digital">
+      <img class="logo-owl" src="hootiq-icon-rounded-192px.png" alt="" width="52" height="52" />
+      <img class="logo-wordmark" src="hootiq-digital-logo-colour-600px.png" alt="hootiq digital" width="147" height="68" />
+    </a>
+  </header>
+
+  <main>
+    <section class="copy">
+      <span class="badge"><span class="pulse"></span>Coming Soon</span>
+      <h1>Scribbling <span class="hl">Right Now!<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 Q60 4 120 16 T236 14 T296 12" fill="none" stroke="#F2A93B" stroke-width="12" stroke-linecap="round" opacity=".55"/></svg></span></h1>
+      <p class="sub">HootIQ is getting a fresh coat of digital paint! We'll be ready for schools, preschools and little learners very soon.</p>
+    </section>
+
+    <!-- Hero owl illustration -->
+    <section class="hero" aria-hidden="true">
+      <svg viewBox="0 0 420 420">
+        <!-- paper -->
+        <rect x="18" y="300" width="384" height="96" rx="18" fill="#fff" stroke="#1F3A5F" stroke-width="3" opacity=".9" transform="rotate(-3 210 348)"/>
+        <!-- squiggles being drawn -->
+        <path class="squig" d="M40 350 q20 -30 40 0 t40 0 t40 0 t40 0" stroke="#4FA3D9" stroke-width="7"/>
+        <path class="squig s2" d="M60 375 c30 -20 60 20 90 0 s60 -20 90 0 s50 10 70 -5" stroke="#4CAF7A" stroke-width="6"/>
+        <path class="squig s3" d="M220 340 q15 -25 30 0 q15 25 30 0 q15 -25 30 0" stroke="#E8708A" stroke-width="6"/>
+        <!-- stars & sparkles -->
+        <path class="twinkle" d="M58 70l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#F2A93B"/>
+        <path class="twinkle t2" d="M360 60l5 11 12 1.5-9 8 2.5 12-10.5-6-10.5 6 2.5-12-9-8 12-1.5z" fill="#E8708A"/>
+        <path class="twinkle t3" d="M372 210l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#4CAF7A"/>
+        <path class="twinkle t2" d="M40 220 l0 22 M29 231 l22 0" stroke="#4FA3D9" stroke-width="5" stroke-linecap="round"/>
+        <path class="twinkle" d="M330 140 l0 16 M322 148 l16 0" stroke="#F2A93B" stroke-width="4" stroke-linecap="round"/>
+
+        <g class="owl-body">
+          <!-- feet -->
+          <path d="M170 318 q-4 10 -12 12 M176 318 q0 12 -4 14 M182 318 q4 10 4 14" stroke="#F2A93B" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M228 318 q-4 10 -4 14 M234 318 q0 12 4 14 M240 318 q4 10 12 12" stroke="#F2A93B" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- body -->
+          <path d="M120 120 L132 62 L168 98 Q205 88 242 98 L278 62 L290 120 Q320 180 308 250 Q294 326 205 326 Q116 326 102 250 Q90 180 120 120 Z" fill="#1F3A5F"/>
+          <!-- belly -->
+          <ellipse cx="205" cy="252" rx="64" ry="62" fill="#FFF8EC"/>
+          <g fill="none" stroke="#F2A93B" stroke-width="4" stroke-linecap="round">
+            <path d="M178 228 q9 9 18 0 q9 9 18 0 q9 9 18 0"/>
+            <path d="M170 254 q9 9 18 0 q9 9 18 0 q9 9 18 0 q9 9 18 0"/>
+            <path d="M180 280 q9 9 18 0 q9 9 18 0 q9 9 18 0"/>
+          </g>
+          <!-- left wing -->
+          <path d="M110 190 Q84 240 118 292 Q138 260 134 206 Z" fill="#2c4d78"/>
+          <!-- eyes -->
+          <circle cx="166" cy="150" r="36" fill="#fff" stroke="#F2A93B" stroke-width="6"/>
+          <circle cx="244" cy="150" r="36" fill="#fff" stroke="#F2A93B" stroke-width="6"/>
+          <circle cx="172" cy="156" r="16" fill="#1F3A5F"/>
+          <circle cx="250" cy="156" r="16" fill="#1F3A5F"/>
+          <circle cx="178" cy="149" r="5.5" fill="#fff"/>
+          <circle cx="256" cy="149" r="5.5" fill="#fff"/>
+          <rect class="owl-lid" x="128" y="112" width="76" height="76" rx="38" fill="#1F3A5F"/>
+          <rect class="owl-lid" x="206" y="112" width="76" height="76" rx="38" fill="#1F3A5F"/>
+          <!-- cheeks -->
+          <ellipse cx="140" cy="196" rx="12" ry="7" fill="#E8708A" opacity=".75"/>
+          <ellipse cx="270" cy="196" rx="12" ry="7" fill="#E8708A" opacity=".75"/>
+          <!-- beak -->
+          <path d="M195 182 L205 202 L215 182 Q205 176 195 182 Z" fill="#F2A93B"/>
+          <!-- right wing holding the giant crayon -->
+          <g class="crayon-arm">
+            <g transform="rotate(32 300 250)">
+              <rect x="286" y="150" width="34" height="170" rx="6" fill="#E8708A"/>
+              <rect x="286" y="178" width="34" height="12" fill="#fff" opacity=".55"/>
+              <rect x="286" y="282" width="34" height="12" fill="#fff" opacity=".55"/>
+              <path d="M286 320 L303 362 L320 320 Z" fill="#f3c6a0"/>
+              <path d="M296 346 L303 362 L310 346 Z" fill="#cf5571"/>
+              <rect x="286" y="150" width="34" height="8" rx="4" fill="#cf5571"/>
+            </g>
+            <path d="M262 206 Q310 214 304 262 Q290 284 266 276 Q274 240 262 206 Z" fill="#2c4d78"/>
+          </g>
+        </g>
+      </svg>
+    </section>
+  </main>
+
+  <footer>
+    <img src="hootiq-icon-rounded-192px.png" alt="" width="30" height="30" />
+    <span>&copy; <span id="yr">2026</span> HootIQ Digital &middot; Made with crayons &amp; care</span>
+  </footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
